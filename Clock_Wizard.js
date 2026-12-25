@@ -200,6 +200,25 @@ function clockRotation() {
             });
         }
         // No click handlers — only current month/day displayed
+        // World clock update
+        const worldCities = [
+          {name: 'New York', offset: -5},
+          {name: 'London', offset: 0},
+          {name: 'Tokyo', offset: 9},
+          {name: 'Sydney', offset: 10}
+        ];
+        const citiesList = document.getElementById('citiesList');
+        if (citiesList) {
+          citiesList.innerHTML = '';
+          worldCities.forEach(city => {
+            const now = new Date(new Date().getTime() + city.offset * 3600000);
+            const timeStr = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+            const div = document.createElement('div');
+            div.className = 'city';
+            div.textContent = `${city.name} ${timeStr}`;
+            citiesList.appendChild(div);
+          });
+        }
         requestAnimationFrame(update);
     }
 
